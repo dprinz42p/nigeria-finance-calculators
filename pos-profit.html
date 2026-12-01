@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Agent Daily & Monthly Net Profit Calculator</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; padding: 36px 16px; color: #0f172a; }
+    .box { max-width: 520px; margin: auto; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    label { display: block; font-weight: 600; font-size: 13px; margin-top: 14px; }
+    input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+    .res { margin-top: 20px; padding: 16px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; font-weight: 700; color: #0c4a6e; line-height: 1.5; }
+    .footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #475569; }
+    a { color: #0070f3; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 style="margin-top:0;">POS Agent Daily & Monthly Net Profit Calculator</h2>
+    <label>Daily Transactions Count</label><input type="number" step="any" id="tx_count" value="45" oninput="calc()">
+<label>Average Customer Charge per Transaction (NGN)</label><input type="number" step="any" id="avg_fee" value="200" oninput="calc()">
+<label>Aggregator Charge per Transaction (NGN)</label><input type="number" step="any" id="provider_fee" value="25" oninput="calc()">
+<label>Daily Cash Sourcing & Data Cost (NGN)</label><input type="number" step="any" id="daily_expense" value="1500" oninput="calc()">
+    <div class="res" id="out"></div>
+    <div class="footer">
+      <a href="index.html">&larr; All Free Calculators</a> &bull;
+      <a href="https://onrender.com" target="_blank">Build Your Own Custom Tool with Nexus AI &rarr;</a>
+    </div>
+  </div>
+  <script>
+    function calc() {
+      const tx_count = parseFloat(document.getElementById("tx_count").value) || 0;
+const avg_fee = parseFloat(document.getElementById("avg_fee").value) || 0;
+const provider_fee = parseFloat(document.getElementById("provider_fee").value) || 0;
+const daily_expense = parseFloat(document.getElementById("daily_expense").value) || 0;
+      document.getElementById("out").textContent = (() => { 
+            const dailyNet = (tx_count * (avg_fee - provider_fee)) - daily_expense;
+            const monthlyNet = dailyNet * 26;
+            return `Daily Net Profit: ${dailyNet.toLocaleString()} | Est. Monthly Profit (26 days): ${monthlyNet.toLocaleString()}`;
+         })();
+    }
+    calc();
+  </script>
+</body>
+</html>
